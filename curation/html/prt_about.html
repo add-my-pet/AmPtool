@@ -6,7 +6,7 @@
    <!--
 This HTML was auto-generated from MATLAB code.
 To make changes, update the MATLAB code and republish this document.
-      --><title>prt_about</title><meta name="generator" content="MATLAB 9.10"><link rel="schema.DC" href="http://purl.org/dc/elements/1.1/"><meta name="DC.date" content="2022-06-06"><meta name="DC.source" content="prt_about.m"><style type="text/css">
+      --><title>prt_about</title><meta name="generator" content="MATLAB 9.10"><link rel="schema.DC" href="http://purl.org/dc/elements/1.1/"><meta name="DC.date" content="2026-12-01"><meta name="DC.source" content="prt_about.m"><style type="text/css">
 html,body,div,span,applet,object,iframe,h1,h2,h3,h4,h5,h6,p,blockquote,pre,a,abbr,acronym,address,big,cite,code,del,dfn,em,font,img,ins,kbd,q,s,samp,small,strike,strong,tt,var,b,u,i,center,dl,dt,dd,ol,ul,li,fieldset,form,label,legend,table,caption,tbody,tfoot,thead,tr,th,td{margin:0;padding:0;border:0;outline:0;font-size:100%;vertical-align:baseline;background:transparent}body{line-height:1}ol,ul{list-style:none}blockquote,q{quotes:none}blockquote:before,blockquote:after,q:before,q:after{content:'';content:none}:focus{outine:0}ins{text-decoration:none}del{text-decoration:line-through}table{border-collapse:collapse;border-spacing:0}
 
 html { min-height:100%; margin-bottom:1px; }
@@ -67,27 +67,31 @@ table td { padding:7px 5px; text-align:left; vertical-align:top; border:1px soli
 
 
 
-  </style></head><body><div class="content"><h1>prt_about</h1><!--introduction--><p>generates ../about.html, ../img/png's</p><!--/introduction--><h2>Contents</h2><div><ul><li><a href="#3">Syntax</a></li><li><a href="#4">Description</a></li><li><a href="#5">Remarks</a></li></ul></div><h2 id="3">Syntax</h2><p><a href="../prt_about"><b>prt_about</b></a></p><h2 id="4">Description</h2><p>Runs plotting routines, creates png-files and link them in an html-file</p><p>Output:</p><pre>* files are written in ../img/about:</pre><pre>    - entries.png,
+  </style></head><body><div class="content"><h1>prt_about</h1><!--introduction--><p>generates ../about.html, ../img/png's</p><!--/introduction--><h2>Contents</h2><div><ul><li><a href="#3">Syntax</a></li><li><a href="#4">Description</a></li><li><a href="#5">Remarks</a></li><li><a href="#6">Example of use</a></li></ul></div><h2 id="3">Syntax</h2><p><a href="../prt_about"><b>prt_about</b></a>(fig)</p><h2 id="4">Description</h2><p>Runs plotting routines, creates png-files and link them in an html-file</p><p>Input:</p><pre>* fig: optional scalar or vector with numbers of cases (default: all)</pre><p>Output:</p><pre>* files are written in ../img/about:</pre><pre>    - entries.png,
     - pie_Animal.png
     - pie_model.png
     - COMPLETE.png
     - MRE.png
     - COMPLETE_MRE.png
     - MRE_SMSE.png
-    - DEBlib.png</pre><div><ul><li>file is written in ../../add_my_pet_web/about.html</li></ul></div><h2 id="5">Remarks</h2><div><ul><li>First run write_allStat</li><li>Don't forget to refresh species_tree_js with prt_species_tree_js.m   This is done automatically in run_collection_intro</li><li>Don't forget to refresh ../../DEB Library.bib by exporting in Bibtex-mode from Zotero</li><li>After running prt_about, copy png files to   /mnt/group-new/bio.vu.nl/webroot/thb/deb/deblab/add_my_pet/img</li><li>and about.html file to   /mnt/group-new/www.bio.vu.nl/webroot/thb/deb/deblab/add_my_pet to present them on the web.</li></ul></div><p class="footer"><br><a href="https://www.mathworks.com/products/matlab/">Published with MATLAB&reg; R2021a</a><br></p></div><!--
+    - DEBlib.png</pre><div><ul><li>file is written in ../../add_my_pet_web/about.html</li></ul></div><h2 id="5">Remarks</h2><div><ul><li>First run write_allStat</li><li>Don't forget to refresh species_tree_js with prt_species_tree_js.m   This is done automatically in run_collection_intro</li><li>After running prt_about, copy png files to   /mnt/group-new/bio.vu.nl/webroot/thb/deb/deblab/add_my_pet/img</li><li>and about.html file to   /mnt/group-new/www.bio.vu.nl/webroot/thb/deb/deblab/add_my_pet to present them on the web.</li></ul></div><h2 id="6">Example of use</h2><p>prt_about(4) % writes "..\deb\deblab\add_my_pet\img\about\DEBlib.png"</p><p class="footer"><br><a href="https://www.mathworks.com/products/matlab/">Published with MATLAB&reg; R2021a</a><br></p></div><!--
 ##### SOURCE BEGIN #####
 %% prt_about
 % generates ../about.html, ../img/png's
 
 %%
-function prt_about
-% created 2016/02/23 by Bas Kooijman; modified 2016/04/26, 2016/06/02, 2016/10/24, 2017/10/13, 2018/02/28, 2021/02/20
+function prt_about(fig)
+% created 2016/02/23 by Bas Kooijman; modified 2016/04/26, 2016/06/02, 2016/10/24, 2017/10/13, 2018/02/28, 2021/02/20, 2026/08/12
 
 %% Syntax
-% <../prt_about *prt_about*>
+% <../prt_about *prt_about*>(fig)
 
 %% Description
 % Runs plotting routines, creates png-files and link them in an html-file
+%
+% Input:
+%
+%  * fig: optional scalar or vector with numbers of cases (default: all)
 %
 % Output: 
 %
@@ -105,97 +109,125 @@ function prt_about
 % * file is written in ../../add_my_pet_web/about.html
 
 %% Remarks
+%
 % * First run write_allStat
 % * Don't forget to refresh species_tree_js with prt_species_tree_js.m
 %   This is done automatically in run_collection_intro
-% * Don't forget to refresh ../../DEB Library.bib by exporting in Bibtex-mode from Zotero
 % * After running prt_about, copy png files to 
 %   /mnt/group-new/bio.vu.nl/webroot/thb/deb/deblab/add_my_pet/img
 % * and about.html file to
 %   /mnt/group-new/www.bio.vu.nl/webroot/thb/deb/deblab/add_my_pet
 % to present them on the web.
 
+%% Example of use
+% prt_about(4) % writes "..\deb\deblab\add_my_pet\img\about\DEBlib.png" 
+
+if ~exist('fig','var')
+  n = 5; fig = 1:n; % all figs + html
+else
+  n = length(fig);
+end
+  
+
 WD = cdCur;
 path = '../../deblab/add_my_pet/img/about/';
 
-% write pies for taxa and models
-close all
-pie_Animalia;
-tightfig;
-saveas (gca, [path, 'pie_Animalia.png'])
-close all
-%
-pie_model;
-tightfig;
-saveas (gca, [path, 'pie_model.png'])
-close all
+for i = 1:n
+  switch fig(i)
 
-% # of entries in time
-[dates, entries_new, dates_new] = get_date_acc;
-surv_dates = [0 2009 ; surv(dates, 2009)]; 
-surv_dates([end - 1; end],:) = [];    
-n = size(surv_dates, 1)/2 - 2;
-%    
-plot(surv_dates(:,1), n * (1 - surv_dates(:,2)), 'b', 'Linewidth', 2)
-set(gca, 'FontSize', 15, 'Box', 'on')
-xlabel('time, yr')
-ylabel('# of AmP entries')
-xlim([2009; max(dates)])
-title([num2str(length(dates)), ' @ ', datestr(date,26)])
-saveas (gca, [path, 'entries.png'])
-close all
+    case 1 % write pies for taxa and models
+      close all
+      pie_Animalia;
+      tightfig;
+      saveas (gca, [path, 'pie_Animalia.png'])
+      close all
+      %
+      pie_model;
+      tightfig;
+      saveas (gca, [path, 'pie_model.png'])
+      close all
 
-% COMPLETE, MRE plots
-CMS = read_allStat('COMPLETE', 'MRE', 'SMSE'); n_entries = size(CMS,1);
-C_median = median(CMS(:,1)); M_median = median(CMS(:,2)); S_median = median(CMS(:,3));
-plot(CMS(:,1), CMS(:,2), '.b', 'MarkerSize', 20)
-set(gca, 'FontSize', 15, 'Box', 'on')
-xlabel('COMPLETE'); ylabel('MRE')
-saveas (gca, [path, 'COMPLETE_MRE.png'])
-close all
-%
-plot(CMS(:,2), CMS(:,3), '.b', 'MarkerSize', 20)
-set(gca, 'FontSize', 15, 'Box', 'on')
-xlabel('MRE'); ylabel('SMSE')
-xlim([0 0.55]); ylim([0 0.55])
-saveas (gca, [path, 'MRE_SMSE.png'])
-close all
-%
-surv_COMPLETE = surv(CMS(:,1),0);
-plot([0; C_median; C_median], [0.5;0.5;0], 'r', surv_COMPLETE(:,1), surv_COMPLETE(:,2), 'b', 'Linewidth', 2)
-set(gca, 'FontSize', 15, 'Box', 'on')
-xlabel('COMPLETE'); ylabel('survivor function')
-saveas (gca, [path, 'COMPLETE.png'])
-close all
-%
-surv_MRE = surv(CMS(:,2),0);
-plot([0; M_median; M_median], [0.5;0.5;0], 'b', surv_MRE(:,1), surv_MRE(:,2), 'b', 'Linewidth', 2)
-surv_SMSE = surv(CMS(:,3),0); hold on
-plot([0; S_median; S_median], [0.5;0.5;0], 'r', surv_SMSE(:,1), surv_SMSE(:,2), 'r', 'Linewidth', 2)
-set(gca, 'FontSize', 15, 'Box', 'on')
-xlabel('\color{red}{SMSE}\color{black}{,} \color{blue}{MRE}')
-ylabel('survivor function')
-xlim([0 0.55])
-saveas (gca, [path, 'MRE.png'])
-close all
+    case 2 % # of entries in time
+      dates_subm = get_date_subm;
+      surv_dates_subm = [0 2009 ; surv(dates_subm, 2009)]; 
+      surv_dates_subm([end - 1; end],:) = [];    
+      n_subm = size(surv_dates_subm, 1)/2 - 2;
+      plot(surv_dates_subm(:,1), n_subm * (1 - surv_dates_subm(:,2)), 'b', 'Linewidth', 2)
+      hold on
+      %
+      [dates, entries_new, dates_new] = get_date_acc;
+      surv_dates = [0 2009 ; surv(dates, 2009)]; 
+      surv_dates([end - 1; end],:) = [];    
+      n_entr = size(surv_dates, 1)/2 - 2;
+      %    
+      plot(surv_dates(:,1), n_entr * (1 - surv_dates(:,2)), 'r', 'Linewidth', 2)
+      set(gca, 'FontSize', 15, 'Box', 'on')
+      xlabel('time, yr')
+      ylabel('# of AmP entries')
+      xlim([2009; max(dates)])
+      title([num2str(length(dates)), ' @ ', datestr(date,26)])
+      saveas (gca, [path, 'entries.png'])
+      close all
 
-% # of DEB papers in time
-dates = get_date_DEB('../../DEB Library.bib'); % requires update via Zotero
-dates = [dates; (datenum(date) - datenum('01-Jan-000'))/365.25];
-surv_dates = surv(dates, 1979); 
-surv_dates([1; end - 1; end],:) = [];    
-n = 1 + size(surv_dates, 1)/2;
-%    
-plot(surv_dates(:,1), n * (1 - surv_dates(:,2)), 'b', 'Linewidth', 2)
-set(gca, 'FontSize', 15, 'Box', 'on')
-xlabel('time, yr')
-ylabel('# of DEB publications')
-xlim([1979; max(dates)])
-title([num2str(n), ' @ ', datestr(date,26)])
-saveas (gca, [path, 'DEBlib.png'])
-close all
+  case 3 % COMPLETE, MRE plots
+    CMS = read_allStat('COMPLETE', 'MRE', 'SMSE'); n_entries = size(CMS,1);
+    C_median = median(CMS(:,1)); M_median = median(CMS(:,2)); S_median = median(CMS(:,3));
+    plot(CMS(:,1), CMS(:,2), '.b', 'MarkerSize', 20)
+    set(gca, 'FontSize', 15, 'Box', 'on')
+    xlabel('COMPLETE'); ylabel('MRE')
+    saveas (gca, [path, 'COMPLETE_MRE.png'])
+    close all
+    %
+    plot(CMS(:,2), CMS(:,3), '.b', 'MarkerSize', 20)
+    set(gca, 'FontSize', 15, 'Box', 'on')
+    xlabel('MRE'); ylabel('SMSE')
+    xlim([0 0.55]); ylim([0 0.55])
+    saveas (gca, [path, 'MRE_SMSE.png'])
+    close all
+    %
+    surv_COMPLETE = surv(CMS(:,1),0);
+    plot([0; C_median; C_median], [0.5;0.5;0], 'r', surv_COMPLETE(:,1), surv_COMPLETE(:,2), 'b', 'Linewidth', 2)
+    set(gca, 'FontSize', 15, 'Box', 'on')
+    xlabel('COMPLETE'); ylabel('survivor function')
+    saveas (gca, [path, 'COMPLETE.png'])
+    close all
+    %
+    surv_MRE = surv(CMS(:,2),0);
+    plot([0; M_median; M_median], [0.5;0.5;0], 'b', surv_MRE(:,1), surv_MRE(:,2), 'b', 'Linewidth', 2)
+    surv_SMSE = surv(CMS(:,3),0); hold on
+    plot([0; S_median; S_median], [0.5;0.5;0], 'r', surv_SMSE(:,1), surv_SMSE(:,2), 'r', 'Linewidth', 2)
+    set(gca, 'FontSize', 15, 'Box', 'on')
+    xlabel('\color{red}{SMSE}\color{black}{,} \color{blue}{MRE}')
+    ylabel('survivor function')
+    xlim([0 0.55])
+    saveas (gca, [path, 'MRE.png'])
+    close all
 
-% Write about.html
+  case 4 % # of DEB papers in time
+    try
+      n_date = export_DEBlib; % export DEB library from Zotero
+      dates = get_date_DEB('../../DEB Library.bib'); yrs = (1981:max(dates))'; % requires update via Zotero
+      dates = [dates; (datenum(date) - datenum('01-Jan-000'))/365.25];
+      surv_dates = surv(dates, 1979); 
+      surv_dates([1; end - 1; end],:) = [];    
+      %n_date = 1 + size(surv_dates, 1)/2;
+      %    
+      yyaxis right
+      plot(yrs+0.5, sum(dates(1:end-1)'==yrs,2), 'r', 'Linewidth', 2)
+      ylabel('DEB publication rate, #/yr')
+      yyaxis left
+      plot(surv_dates(:,1), n_date * (1 - surv_dates(:,2)), 'b', 'Linewidth', 2)
+      ylabel('DEB publications, #')
+      xlabel('time, yr')
+      xlim([1979; max(dates)])
+      set(gca, 'FontSize', 15, 'Box', 'on')
+      title([num2str(n_date), ' @ ', datestr(date,26)])
+      saveas (gca, [path, 'DEBlib.png'])
+    catch
+    end
+    close all
+
+  case 5 % Write about.html
 path = 'entries_web/'; % path to entries
 fid_about = fopen('../../deblab/add_my_pet/about.html', 'w+'); % open file for writing, delete existing content
 
@@ -204,9 +236,8 @@ fprintf(fid_about, '<html>\n');
 fprintf(fid_about, '<head>\n');
 fprintf(fid_about, '  <title>About AmP</title>\n');
 fprintf(fid_about, '  <link rel="stylesheet" type="text/css" href="sys/style.css"> \n');
-fprintf(fid_about, '  <script src="sys/dropdown.js"></script>\n');
-fprintf(fid_about, '  <script src="sys/w3data.js"></script>\n');
-fprintf(fid_about, '  <script type="text/javascript" language="javascript">\n');
+fprintf(fid_about, '  <script src="sys/jscripts.js"></script>\n');
+fprintf(fid_about, '  <script>\n');
 fprintf(fid_about, '    function changeImage(img){\n');
 fprintf(fid_about, '      document.getElementById(''daphnia'').src=img;\n');
 fprintf(fid_about, '    }\n');
@@ -222,7 +253,6 @@ fprintf(fid_about, '<body>\n\n');
 % REPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASH
 fprintf(fid_about, '<div w3-include-html="sys/wallpaper_amp.html"></div>\n');
 fprintf(fid_about, '<div w3-include-html="sys/toolbar_amp.html"></div>\n');
-fprintf(fid_about, '<script>w3IncludeHTML();</script>\n\n');
 
 fprintf(fid_about, '<!REPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASHREPLACE_WITH_DASH_DASH->\n');
 fprintf(fid_about, '<!REPLACE_WITH_DASH_DASH   PART main                                               REPLACE_WITH_DASH_DASH>\n');
@@ -288,12 +318,16 @@ fprintf(fid_about, '        and predict un-measured properties of species as fun
 fprintf(fid_about, '      <p>\n');
 fprintf(fid_about, '      Apart from extant species, the collection also has a number of extinct ones, demonstrating that DEB models can still be applied if data availability is poor.\n');
 fprintf(fid_about, '      Examples are: \n');
+fprintf(fid_about, '        <a href="entries_web/Chioninia_coctei/Chioninia_coctei_res.html">giant skink</a>,\n');
 fprintf(fid_about, '        <a href="entries_web/Deinosuchus_rugosus/Deinosuchus_rugosus_res.html">Deinosuchus</a>,\n');
 fprintf(fid_about, '        <a href="entries_web/Pterodaustro_guinazui/Pterodaustro_guinazui_res.html">Pterodaustro</a>,\n');
 fprintf(fid_about, '        <a href="entries_web/Tyrannosaurus_rex/Tyrannosaurus_rex_res.html">Tyrannosaurus</a>,\n');
 fprintf(fid_about, '        <a href="entries_web/Archaeopteryx_lithographica/Archaeopteryx_lithographica_res.html">Archaeopteryx</a>,\n');
+fprintf(fid_about, '        <a href="entries_web/Thylacinus_cynocephalus/Thylacinus_cynocephalus_res.html">thylacine</a>, \n');
 fprintf(fid_about, '        <a href="entries_web/Pinguinus_impennis/Pinguinus_impennis_res.html">great auk</a> and \n');
-fprintf(fid_about, '        <a href="entries_web/Hydrodamalis_gigas/Hydrodamalis_gigas_res.html">Steller''s sea cow</a>. \n');
+fprintf(fid_about, '        <a href="entries_web/Hydrodamalis_gigas/Hydrodamalis_gigas_res.html">Steller''s sea cow</a>, \n');
+fprintf(fid_about, '        <a href="entries_web/Mammuthus_primigenius/Mammuthus_primigenius_res.html">wooly mammoth</a>, \n');
+fprintf(fid_about, '        <a href="entries_web/Otodus_megalodon/Otodus_megalodon_res.html">megalodon</a>. \n');
 fprintf(fid_about, '      Needless to say, however: more data generally reduces uncertainty in parameter values.\n\n');
 
 fprintf(fid_about, '      <h2 class="clear">Data completeness and mean relative errors\n');  
@@ -342,7 +376,8 @@ fprintf(fid_about, '      <div class="sidelement">\n');
 fprintf(fid_about, '        <img src="img/about/entries.png" width="350px">\n');
 fprintf(fid_about, '        <div class="caption">\n');
 fprintf(fid_about, '          The Add-my-Pet collection started at 2009/02/12 as part of the \n');
-fprintf(fid_about, '          <A href="AmP@DEB2021.html" target="_blank">DEB course</A>.<br>\n');
+fprintf(fid_about, '          <A href="https://debportal.debtheory.org/docs/DEBevents.html" target="_blank">DEB course</A>.\n');
+fprintf(fid_about, '          Dates of <font color="blue">first submission</font> and <font color="red">latest modification</font> are shown.<br>\n');
 fprintf(fid_about, '        </div>\n');
 fprintf(fid_about, '      </div>\n\n');
     
@@ -378,7 +413,7 @@ fprintf(fid_about, '          <img src="img/about/daphnia1a.gif" width="160" id=
 fprintf(fid_about, '        </center>\n');
 fprintf(fid_about, '      </div>\n');
 fprintf(fid_about, '      <div class="caption" onmouseover="changeImage(''img/about/daphnia1a.gif'')">\n');
-fprintf(fid_about, '        <a href="DEBcalendar.html" target="_blank">DEB research started in the spring of 1979</a> \n');
+fprintf(fid_about, '        <a href="https://debportal.debtheory.org/docs/DEBcalendar.html" target="_blank">DEB research started in the spring of 1979</a> \n');
 fprintf(fid_about, '          with a study on how toxicants affect reproduction in the waterflea <i>Dapnia magna</i>, \n');
 fprintf(fid_about, '          including consequences for populations.<br>\n'); 
 fprintf(fid_about, '        Software package <a href="/thb/deb/deblab/debtool/DEBtool_M/manual/" target="_top">DEBtool</a> was developed \n');
@@ -388,7 +423,7 @@ fprintf(fid_about, '      </div>\n\n');
 fprintf(fid_about, '      <h2 class="clear">DEB publications in time</h2>\n\n');
 
 fprintf(fid_about, '      <div class="sidelement">\n');
-fprintf(fid_about, '        <img src="img/about/DEBlib.png" width="350px">\n');
+fprintf(fid_about, '        <img src="img/about/DEBlib.png" width="350px" style="margin-left:-20px;">\n');
 fprintf(fid_about, '        <div class="caption">\n');
 fprintf(fid_about, '          Publications in which DEB theory plays a substantial role.\n');
 fprintf(fid_about, '          <a href="https://www.zotero.org/groups/500643/deb_library/" target="_blank">They can be found in the DEB library on Zotero</a>, \n');
@@ -420,6 +455,8 @@ fprintf(fid_about, '</div> <!REPLACE_WITH_DASH_DASH main REPLACE_WITH_DASH_DASH>
 fprintf(fid_about, '</body>\n');
 fprintf(fid_about, '</html>\n');
 fclose(fid_about);
+  end
+end
 
 cd(WD);
 

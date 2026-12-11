@@ -41,6 +41,9 @@ function prt_about(fig)
 %   /mnt/group-new/www.bio.vu.nl/webroot/thb/deb/deblab/add_my_pet
 % to present them on the web.
 
+%% Example of use
+% prt_about(4) % writes "..\deb\deblab\add_my_pet\img\about\DEBlib.png" 
+
 if ~exist('fig','var')
   n = 5; fig = 1:n; % all figs + html
 else
