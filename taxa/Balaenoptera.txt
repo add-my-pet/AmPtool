@@ -1,6 +1,7 @@
 Balaenoptera_acutorostrata
 Balaenoptera_bonaerensis
 Balaenoptera_borealis
+Balaenoptera_brydei
 Balaenoptera_edeni
 Balaenoptera_musculus
 Balaenoptera_physalus
