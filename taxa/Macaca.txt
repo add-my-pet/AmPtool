@@ -11,3 +11,4 @@ Macaca_silenus
 Macaca_sinica
 Macaca_sylvanus
 Macaca_thibetana
+Macaca_tonkeana
